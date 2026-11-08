@@ -2,6 +2,7 @@ class FoxyMainSearch extends HTMLElement {
   constructor() {
     super();
     this.input = this.querySelector('.foxy-search-input');
+    this.form = this.input ? this.input.closest('form') : null; // <-- Grab the parent form
     this.cellarView = this.querySelector('.foxy-cellar-view');
     this.resultsView = this.querySelector('.foxy-search-results-view');
     this.productGridContainer = this.querySelector('#ProductGridContainer');
@@ -10,9 +11,14 @@ class FoxyMainSearch extends HTMLElement {
     this.sectionId = this.dataset.sectionId;
 
     this.debounceTimeout = null;
+    this.transitionTimeout = null;
 
     if (this.input) {
       this.input.addEventListener('input', this.onInput.bind(this));
+    }
+
+    if (this.form) {
+      this.form.addEventListener('submit', this.onSubmit.bind(this));
     }
 
     if (this.shareBtn) {
@@ -20,6 +26,23 @@ class FoxyMainSearch extends HTMLElement {
     }
 
     this.initBestSellers();
+
+    if (this.input && this.input.value.trim().length >= 2) {
+      this.performSearch(this.input.value.trim());
+    }
+
+  }
+
+  onSubmit(event) {
+    event.preventDefault();
+    clearTimeout(this.debounceTimeout);
+    const query = this.input.value.trim();
+
+    if (query.length >= 2) {
+      this.performSearch(query);
+    } else if (query.length === 0) {
+      this.clearSearch();
+    }
   }
 
   onInput(event) {
