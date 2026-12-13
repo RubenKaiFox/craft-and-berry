@@ -359,7 +359,7 @@ foxy-collection-grid {
   min-height: 0;
 }
 
-.foxy-grid-wrapper { display: flex; flex-wrap: wrap; gap: 24px; flex: 1; padding-top: 24px; padding-bottom: 40px;}
+.foxy-grid-wrapper { display: flex; flex-wrap: wrap; align-items: stretch; align-content: flex-start; gap: 24px; flex: 1; padding-top: 24px; padding-bottom: 40px;}
 .foxy-grid-wrapper.loading { opacity: 0.5; pointer-events: none; }
 .foxy-product-card {
   background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 12px;
@@ -368,29 +368,33 @@ foxy-collection-grid {
 .foxy-product-card:hover { border-color: var(--foxy-border); transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
 
 /* Layout Columns */
-foxy-collection-grid[data-cols="1"] .foxy-product-card { width: 100%; display: flex; flex-direction: row; align-items: center; }
-foxy-collection-grid[data-cols="1"] .foxy-card-image-wrapper { width: 30%; max-width: 250px;}
-foxy-collection-grid[data-cols="1"] .foxy-card-details { width: 70%; text-align: left;}
+foxy-collection-grid[data-cols="1"] .foxy-product-card { width: 100%; display: flex; flex-direction: row; align-items: stretch; }
+foxy-collection-grid[data-cols="1"] .foxy-card-image-wrapper { width: 30%; max-width: 250px; }
+foxy-collection-grid[data-cols="1"] .foxy-card-details { width: 70%; text-align: left; }
 foxy-collection-grid[data-cols="2"] .foxy-product-card { width: calc(50% - 12px); }
 foxy-collection-grid[data-cols="3"] .foxy-product-card { width: calc(33.333% - 16px); }
 
 @media screen and (max-width: 1024px) {
-  /* Default stacked on mobile / smaller tablets */
+  /* Default 2-column grid on tablets */
   foxy-collection-grid[data-cols] .foxy-product-card { width: calc(50% - 12px) !important; flex-direction: column; }
   foxy-collection-grid[data-cols] .foxy-card-image-wrapper { width: 100%; max-width: none; }
   foxy-collection-grid[data-cols] .foxy-card-details { width: 100%; text-align: center; }
 }
 
-@media screen and (max-width: 480px) {
-  /* Go to 100% width on very small screens, or retain 50% depending on preference. Usually 50% grid is preferred if words don't break too heavily */
+@media screen and (max-width: 768px) {
+  /* Single-column layout on mobile devices */
   foxy-collection-grid[data-cols] .foxy-product-card { width: 100% !important; }
 }
 
 .foxy-card-image-wrapper {
-  display: flex; justify-content: center; align-items: center; padding: 20px; background: rgba(0,0,0,0.2); flex-grow: 1;
+  display: block; width: 100%; aspect-ratio: 1 / 1; padding: 0; background: rgba(0,0,0,0.2); overflow: hidden; flex-shrink: 0;
 }
-.foxy-card-image-wrapper img { width: auto; max-height: 250px; object-fit: contain; }
-.foxy-card-details { padding: 20px; flex-shrink: 0; }
+.foxy-card-image-wrapper img,
+.foxy-card-image-wrapper .placeholder-svg {
+  display: block; width: 100%; height: 100%; max-width: 100%; max-height: none; object-fit: cover; object-position: center;
+}
+.foxy-card-details { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+.foxy-card-actions { display: flex; gap: 8px; align-items: center; margin-top: auto; padding-top: 12px; }
 .foxy-card-title { font-size: 16px; font-weight: 700; margin: 0 0 8px 0; text-transform: uppercase; }
 .foxy-card-title a { color: #fff; text-decoration: none; }
 .foxy-card-meta { font-size: 12px; color: var(--foxy-text-muted); margin: 0 0 12px 0; }
