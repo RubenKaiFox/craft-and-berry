@@ -221,6 +221,7 @@
 .foxy-search-results-grid .foxy-product-card {
   width: 100% !important;
   max-width: 100% !important;
+  height: 100%;
   margin: 0 !important;
   min-width: 0 !important;
   box-sizing: border-box !important;
@@ -239,26 +240,41 @@
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 
-/* Critical: Stop Shopify image_tag from forcing the card wider than its grid cell */
-.foxy-search-results-grid .foxy-product-card img {
-  max-width: 100% !important;
-  height: auto !important;
-  max-height: 250px;
-  object-fit: contain;
+.foxy-search-results-grid .foxy-card-image-wrapper {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  background: rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  flex-shrink: 0;
 }
 
-.foxy-search-results-grid .foxy-card-image-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-  background: rgba(0, 0, 0, 0.2);
-  flex-grow: 1;
+/* Edge-to-edge image filling the card media area */
+.foxy-search-results-grid .foxy-product-card img,
+.foxy-search-results-grid .foxy-card-image-wrapper .placeholder-svg {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: none !important;
+  object-fit: cover;
+  object-position: center;
 }
 
 .foxy-search-results-grid .foxy-card-details {
   padding: 20px;
-  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.foxy-search-results-grid .foxy-card-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 12px;
 }
 
 .foxy-search-results-grid .foxy-card-title {
@@ -395,6 +411,49 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1.5rem;
+}
+
+.foxy-bestsellers-grid .foxy-product-card {
+  height: 100%;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.foxy-bestsellers-grid .foxy-product-card:hover {
+  border-color: var(--foxy-border);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.foxy-bestsellers-grid .foxy-card-image-wrapper {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.foxy-bestsellers-grid .foxy-card-image-wrapper img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.foxy-bestsellers-grid .foxy-card-details {
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.5rem;
+  text-align: left;
 }
 
 .foxy-bestsellers-grid .cyber-button {

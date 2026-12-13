@@ -137,7 +137,7 @@
                   <div class="foxy-product-card glass-panel text-center">
                     <a href="{{ item.url }}" class="foxy-card-image-wrapper">
                       {% if item.featured_image %}
-                        {{ item.featured_image | image_url: width: 400 | image_tag: loading: 'lazy' }}
+                        {{ item.featured_image | image_url: width: 800 | image_tag: loading: 'lazy' }}
                       {% else %}
                         {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
                       {% endif %}
@@ -149,7 +149,7 @@
                       {% endif %}
                       <p class="foxy-card-price">{{ item.price | money }}</p>
                       {% render 'foxy-chips', product: item %}
-                      <div style="display: flex; gap: 8px; align-items: center; margin-top: 12px;">
+                      <div class="foxy-card-actions">
                         <form method="post" action="{{ routes.cart_add_url }}" data-product-form class="foxy-add-to-cart-form" style="flex:1;">
                           <input type="hidden" name="id" value="{{ item.variants.first.id }}">
                           <button type="submit" class="cyber-button w-full foxy-ajax-btn" {% unless item.available %}disabled{% endunless %}>

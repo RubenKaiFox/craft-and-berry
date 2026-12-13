@@ -230,9 +230,9 @@ class FoxyMainSearch extends HTMLElement {
         <div class="foxy-product-card glass-panel text-center" style="position:relative;">
           <div class="foxy-simple-badge" style="position: absolute; top: 1rem; left: 1rem; background: rgba(0,0,0,0.8); color: #fff; font-size: 1rem; padding: 0.3rem 0.8rem; border-radius: 4px; z-index: 1; text-transform: uppercase;">Best Seller</div>
           <a href="/products/${node.handle}" class="foxy-card-image-wrapper">
-            <img src="${imageUrl}" style="width:100%; aspect-ratio:1; object-fit:contain; margin-bottom:1rem;" alt="${node.title}" loading="lazy" width="300" height="300" />
+            <img src="${imageUrl}" alt="${node.title}" loading="lazy" width="400" height="400" />
           </a>
-          <div class="foxy-card-details" style="display:flex; flex-direction:column; gap:0.5rem; text-align:left;">
+          <div class="foxy-card-details">
             <h3 class="foxy-card-title" style="font-size:1.4rem; margin:0;"><a href="/products/${node.handle}" style="color:#fff; text-decoration:none;">${node.title}</a></h3>
             <p class="foxy-card-price" style="font-size:1.2rem; color:rgba(255,255,255,0.7); margin-bottom:1.5rem;">${priceStr}</p>
             <div style="display: flex; gap: 8px; align-items: center; margin-top:auto;">
