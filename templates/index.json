@@ -48,7 +48,9 @@
             "image_1_role": "Owner",
             "image_2": "shopify://shop_images/1000003940.jpg",
             "image_2_name": "Sam",
-            "image_2_role": "Bar Manager"
+            "image_2_role": "Bar Manager",
+            "image_3_name": "",
+            "image_3_role": ""
           }
         }
       },
@@ -85,6 +87,7 @@
           "type": "collection",
           "settings": {
             "collection": "abbeydale-brewery",
+            "title": "",
             "tag": "CRAFT BEER",
             "tag_style": "green"
           }
@@ -93,6 +96,7 @@
           "type": "collection",
           "settings": {
             "collection": "brew-york",
+            "title": "",
             "tag": "IPA",
             "tag_style": "cyan"
           }
@@ -101,6 +105,7 @@
           "type": "collection",
           "settings": {
             "collection": "triple-point-brewing",
+            "title": "",
             "tag": "BREWERY",
             "tag_style": "purple"
           }
@@ -109,6 +114,7 @@
           "type": "collection",
           "settings": {
             "collection": "danvm",
+            "title": "",
             "tag": "GIN",
             "tag_style": "cyan"
           }
@@ -117,6 +123,7 @@
           "type": "collection",
           "settings": {
             "collection": "watertons-reserve",
+            "title": "",
             "tag": "ARTISAN GIN",
             "tag_style": "green"
           }
@@ -125,6 +132,7 @@
           "type": "collection",
           "settings": {
             "collection": "sheffield-distillery",
+            "title": "",
             "tag": "DISTILLERY",
             "tag_style": "purple"
           }
@@ -150,16 +158,18 @@
     },
     "foxy_socials": {
       "type": "foxy-socials",
+      "disabled": true,
       "settings": {
         "collection": "socials-and-events",
         "subheading": "WHAT'S ON AT CRAFT & BERRY",
         "title": "Upcoming Events",
-        "menu_subheading": "EVENTS & TASTINGS",
-        "menu_title": "Upcoming Schedule",
         "tag": "SOCIALS & EVENTS",
         "tag_style": "purple",
+        "menu_subheading": "EVENTS & TASTINGS",
+        "menu_title": "Upcoming Schedule",
         "products_limit": 6,
-        "button_label": "View All Events"
+        "button_label": "View All Events",
+        "button_link": ""
       }
     },
     "image_with_text_wN6LgK": {
@@ -186,6 +196,7 @@
       ],
       "name": "t:sections.image-with-text.presets.name",
       "settings": {
+        "foxy_style": true,
         "image": "shopify://shop_images/bbcradio4_d4198890-40d5-471e-bf88-e16758112d85.jpg",
         "height": "adapt",
         "desktop_image_width": "small",
