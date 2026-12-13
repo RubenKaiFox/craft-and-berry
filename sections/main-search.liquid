@@ -27,17 +27,19 @@
       <h1 class="h2 center foxy-search-title">SEARCH OUR CELLAR</h1>
       <form action="{{ routes.search_url }}" method="get" role="search" class="foxy-search-form">
         <div class="foxy-search-input-wrapper">
-          <span class="svg-wrapper foxy-search-icon">
-            {{- 'icon-search.svg' | inline_asset_content -}}
-          </span>
-          <input 
-            type="search" 
-            name="q"
-            class="foxy-search-input" 
-            placeholder="Search for Gins, Ales, Breweries, or Notes..."
-            value="{{ search.terms | escape }}"
-            autocomplete="off"
-          >
+          <div class="foxy-search-field">
+            <span class="svg-wrapper foxy-search-icon">
+              {{- 'icon-search.svg' | inline_asset_content -}}
+            </span>
+            <input 
+              type="search" 
+              name="q"
+              class="foxy-search-input" 
+              placeholder="Search for Gins, Ales, Breweries, or Notes..."
+              value="{{ search.terms | escape }}"
+              autocomplete="off"
+            >
+          </div>
           <div class="foxy-search-share-wrapper hidden">
             <button type="button" class="button button--tertiary foxy-search-share-btn">Share Results</button>
           </div>
@@ -147,10 +149,10 @@
                       {% endif %}
                       <p class="foxy-card-price">{{ item.price | money }}</p>
                       {% render 'foxy-chips', product: item %}
-                      <div style="display: flex; gap: 8px;">
+                      <div style="display: flex; gap: 8px; align-items: center; margin-top: 12px;">
                         <form method="post" action="{{ routes.cart_add_url }}" data-product-form class="foxy-add-to-cart-form" style="flex:1;">
                           <input type="hidden" name="id" value="{{ item.variants.first.id }}">
-                          <button type="submit" class="cyber-button w-full foxy-ajax-btn" {% unless item.available %}disabled style="opacity: 0.5; cursor: not-allowed;"{% endunless %}>
+                          <button type="submit" class="cyber-button w-full foxy-ajax-btn" {% unless item.available %}disabled{% endunless %}>
                             {% if item.available %}Add to Cart{% else %}Out of Stock{% endif %}
                           </button>
                         </form>

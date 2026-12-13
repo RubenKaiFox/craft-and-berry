@@ -235,10 +235,10 @@ class FoxyMainSearch extends HTMLElement {
           <div class="foxy-card-details" style="display:flex; flex-direction:column; gap:0.5rem; text-align:left;">
             <h3 class="foxy-card-title" style="font-size:1.4rem; margin:0;"><a href="/products/${node.handle}" style="color:#fff; text-decoration:none;">${node.title}</a></h3>
             <p class="foxy-card-price" style="font-size:1.2rem; color:rgba(255,255,255,0.7); margin-bottom:1.5rem;">${priceStr}</p>
-            <div style="display: flex; gap: 8px; margin-top:auto;">
+            <div style="display: flex; gap: 8px; align-items: center; margin-top:auto;">
               <form method="post" action="/cart/add" data-product-form class="foxy-add-to-cart-form" style="flex:1;">
                 <input type="hidden" name="id" value="${rawVariantId}">
-                <button type="submit" class="cyber-button w-full foxy-ajax-btn" ${!node.availableForSale ? 'disabled style="background: #555; color: #fff; border: none; border-radius: 4px; padding: 0.8rem; cursor: not-allowed; width:100%; opacity:0.5;"' : 'style="background: #a855f7; color: #fff; border: none; border-radius: 4px; padding: 0.8rem; cursor: pointer; width:100%;"'} >${node.availableForSale ? 'Add to Cart' : 'Out of Stock'}</button>
+                <button type="submit" class="cyber-button w-full foxy-ajax-btn" ${!node.availableForSale ? 'disabled' : ''}>${node.availableForSale ? 'Add to Cart' : 'Out of Stock'}</button>
               </form>
               <foxy-wishlist-button 
                 data-product-id="${rawProductId}"
